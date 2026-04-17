@@ -2,7 +2,10 @@ package com.example.alospringdata;
 
 import com.example.alospringdata.entities.Autor;
 import com.example.alospringdata.entities.Capitulo;
+import com.example.alospringdata.entities.Editora;
 import com.example.alospringdata.entities.Livro;
+import com.example.alospringdata.service.AutorService;
+import com.example.alospringdata.service.EditoraService;
 import com.example.alospringdata.service.LivroService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +17,13 @@ import java.util.List;
 class AloSpringDataApplicationTests {
 
     @Autowired
+    EditoraService editoraService;
+
+    @Autowired
     LivroService livroService;
+
+    @Autowired
+    AutorService autorService;
 
     @Test
     void contextLoads() {
@@ -22,24 +31,32 @@ class AloSpringDataApplicationTests {
 
     @Test
     void getLivro() {
-        Livro livro = livroService.getById(2L);
+        Livro livro = livroService.getById(22L);
+        System.out.println(livro);
+    }
 
-        System.out.println(livro.getTitulo());
-        System.out.println(livro.getEdiId().getNome());
+    @Test
+    void addLivro() {
+        Editora editora = editoraService.getId(2l);
+        Autor autor = autorService.getId(1L);
+        Livro livro = new Livro("Sabor Energetico", editora);
+        livro.addAutor(autor);
+        livro.addCapitulo(new Capitulo("Introducao", 10));
+        livro.addCapitulo(new Capitulo("Referencias Bibliograficas", 112));
+        livroService.insert(livro);
+    }
 
-        List<Capitulo> capitulos = livro.getCapitulos();
+    @Test
+    public void deleteLivro() {
+        livroService.delete(22L);
+    }
 
-        capitulos.forEach(capitulo -> {
-            System.out.println(capitulo.getTitulo());
-        });
+    @Test
+    public void updateLivro() {
+        Livro livro = livroService.getById(23L);
 
-        List<Autor> autores = livro.getAutores();
-
-        autores.forEach(autor -> {
-            System.out.println(autor.getNome());
-            System.out.println(autor.getNacionalidade());
-            System.out.println("-------------------------------------");
-        });
+        livro.getCapitulos().remove(livro.getCapitulos().size()-1);
+        livroService.insert(livro);
     }
 
 }
