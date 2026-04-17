@@ -2,6 +2,7 @@ package com.example.alospringdata.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,8 +22,8 @@ public class Livro {
     foreignKey = @ForeignKey(name = "fk_editora", value = ConstraintMode.CONSTRAINT))
     private Editora ediId;
 
-    @OneToMany(mappedBy = "livro", fetch = FetchType.EAGER)
-    private List<Capitulo> capitulos;
+    @OneToMany(mappedBy = "livro", fetch = FetchType.EAGER,  cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Capitulo> capitulos = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -30,8 +31,15 @@ public class Livro {
             joinColumns = @JoinColumn(name = "liv_id"),
             inverseJoinColumns = @JoinColumn(name = "aut_id")
     )
-    private List<Autor> autores;
+    private List<Autor> autores = new ArrayList<>();
 
+    public Livro() {
+    }
+
+    public Livro(String titulo, Editora ediId) {
+        this.titulo = titulo;
+        this.ediId = ediId;
+    }
 
     public void setCapitulos(List<Capitulo> capitulos) {
         this.capitulos = capitulos;
@@ -71,5 +79,23 @@ public class Livro {
 
     public void setAutores(List<Autor> autores) {
         this.autores = autores;
+    }
+
+    public void addAutor(Autor autor) {
+        this.autores.add(autor);
+    }
+    public void addCapitulo(Capitulo cap) {
+        this.capitulos.add(cap);
+    }
+
+    @Override
+    public String toString() {
+        return "Livro{" +
+                "id=" + id +
+                ", titulo='" + titulo + '\'' +
+                ", ediId=" + ediId +
+                ", capitulos=" + capitulos +
+                ", autores=" + autores +
+                '}';
     }
 }

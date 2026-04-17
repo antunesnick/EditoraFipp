@@ -20,6 +20,14 @@ public class Capitulo {
     @JoinColumn(name = "liv_id")
     public Livro livro;
 
+    public Capitulo() {
+    }
+
+    public Capitulo(String titulo, int cap_pagina) {
+        this.titulo = titulo;
+        this.cap_pagina = cap_pagina;
+    }
+
     public String getTitulo() {
         return titulo;
     }
@@ -34,5 +42,18 @@ public class Capitulo {
 
     public void setCap_pagina(int cap_pagina) {
         this.cap_pagina = cap_pagina;
+    }
+
+    public void setLivro(Livro livro) {
+        this.livro = livro;
+    }
+
+    @Override
+    public String toString() {
+        return "Capitulo{" +
+                "cap_pagina=" + cap_pagina +
+                ", titulo='" + titulo + '\'' +
+                ", id=" + id +
+                '}';
     }
 }

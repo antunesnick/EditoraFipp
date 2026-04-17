@@ -51,4 +51,13 @@ public class Editora {
     public void setLocal(String local) {
         this.local = local;
     }
+
+    @Override
+    public String toString() {
+        return "Editora{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", local='" + local + '\'' +
+                '}';
+    }
 }
